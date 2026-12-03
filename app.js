@@ -103,6 +103,21 @@ const LANG_STRINGS = {
     escapeQuizDesc: "Responde à pergunta de Internet Mais Segura para o VanBerto's conseguir sair.",
     escapeCorrect: "🎉 Resposta certa! A porta abriu e o VanBerto's escapou!",
     escapeWrong: "⚠️ Resposta incorreta. Lembra-te das regras de segurança e tenta outra vez!",
+    helpTitle: "🆘 Precisas de ajuda?",
+    helpTries: "Já falhaste {n} vezes — errar faz parte de aprender! 💪",
+    helpBtnTip: "💡 Uma dica",
+    helpBtnFirst: "🔍 Ver os primeiros passos",
+    helpBtnFull: "👀 Ver a solução completa",
+    helpTipBateu: "O robô bateu na parede ou num obstáculo. Vê para onde ele está virado antes de avançar e, se for preciso, vira primeiro (⬅️ ou ➡️).",
+    helpTipNada: "Só podes recolher quando o robô está em cima de um item. Leva-o primeiro até à casa do item.",
+    helpTipDepositar: "Para depositar tens de levar um item e parar em cima da zona de depósito. Confere onde ela está e quantos passos faltam.",
+    helpTipFim: "O programa terminou mas o nível ainda não está completo. Vê o que falta: recolher, depositar ou chegar à porta? Se puderes, corre um bocadinho de cada vez e observa onde o robô se afasta do objetivo.",
+    helpFirstDone: "Mostrei no tabuleiro os primeiros passos do caminho. Continua tu a partir daí!",
+    helpFullDone: "Aqui tens o caminho completo. Percebe cada passo e depois faz tu — há outras soluções certas.",
+    helpBannerFirst: "🔍 Primeiros passos do caminho — continua tu a partir daí.",
+    helpQuizTip: "💡 Dica: ",
+    helpQuizTwoGone: "🔍 Tirei duas opções erradas. Qual das que restam está certa?",
+    helpQuizShow: "👀 A resposta certa está a verde — lê e percebe porquê.",
     // Breadcrumbs & back
     backToMenu: "🏠 Menu",
     breadTheme: "Tema",
@@ -335,6 +350,21 @@ const LANG_STRINGS = {
     escapeQuizDesc: "Answer the Safer Internet question so VanBerto's can escape.",
     escapeCorrect: "🎉 Correct! The door opened and VanBerto's escaped!",
     escapeWrong: "⚠️ Wrong answer. Remember the safety rules and try again!",
+    helpTitle: "🆘 Need a hand?",
+    helpTries: "You have missed {n} times — mistakes are part of learning! 💪",
+    helpBtnTip: "💡 A hint",
+    helpBtnFirst: "🔍 Show the first steps",
+    helpBtnFull: "👀 Show the full solution",
+    helpTipBateu: "The robot hit a wall or an obstacle. Check which way it is facing before moving and, if needed, turn first (⬅️ or ➡️).",
+    helpTipNada: "You can only collect when the robot is on top of an item. Take it to the item's square first.",
+    helpTipDepositar: "To deposit you must carry an item and stop on the deposit zone. Check where it is and how many steps are left.",
+    helpTipFim: "The program ended but the level is not complete yet. What is missing: collecting, depositing or reaching the door? Run a little at a time and watch where the robot drifts from the goal.",
+    helpFirstDone: "I showed the first steps of the path on the board. Carry on from there!",
+    helpFullDone: "Here is the full path. Understand each step, then do it yourself — other solutions work too.",
+    helpBannerFirst: "🔍 First steps of the path — carry on from there.",
+    helpQuizTip: "💡 Hint: ",
+    helpQuizTwoGone: "🔍 I removed two wrong options. Which of the remaining ones is right?",
+    helpQuizShow: "👀 The right answer is in green — read it and understand why.",
     backToMenu: "🏠 Menu",
     breadTheme: "Theme",
     backToThemesBtn: "← Themes",
@@ -2286,7 +2316,7 @@ function computeOptimal(base){
 let currentSolutionPath = null; // array of {r,c} visited robot positions
 let solutionVisible = false;
 let levelAttempts = 0; // attempts on current level
-const SOLUTION_SHOW_AFTER = 3; // show button after this many attempts
+const SOLUTION_SHOW_AFTER = 5; // o botão «Ver solução» aparece ao 5.º erro (igual à ajuda gradual)
 
 function computeSolutionPath(base){
   // Extended BFS that records predecessor for path reconstruction
@@ -2335,8 +2365,10 @@ function computeSolutionPath(base){
   return reduced;
 }
 
-function showSolutionPath(){
+let solutionLimit=null;   // null = caminho completo; número = só os primeiros passos
+function showSolutionPath(limit){
   if(!levelState||!currentTheme) return;
+  solutionLimit=(typeof limit==="number")?limit:null;
   const levels=levelsFor(currentCycleKey,currentTheme);
   const base=levels[currentLevelIndex];
   if(!base) return;
@@ -2347,12 +2379,13 @@ function showSolutionPath(){
   solutionVisible=true;
   _drawSolutionOverlay();
   const banner=$("solution-banner");
-  if(banner){ banner.classList.add("visible"); }
+  if(banner){ banner.classList.add("visible"); const bt=$("solution-banner-text"); if(bt){ if(solutionLimit!==null) bt.textContent=T("helpBannerFirst"); else if(bt.dataset.orig) bt.textContent=bt.dataset.orig; } }
   const btn=$("btn-show-solution");
   if(btn){ btn.textContent=T("hideSolution"); }
 }
 function hideSolutionPath(){
-  solutionVisible=false;
+  solutionVisible=false; solutionLimit=null;
+  const _bt=$("solution-banner-text"); if(_bt&&_bt.dataset.orig) _bt.textContent=_bt.dataset.orig;
   _clearSolutionOverlay();
   const banner=$("solution-banner");
   if(banner) banner.classList.remove("visible");
@@ -2369,7 +2402,8 @@ function _drawSolutionOverlay(){
   const firstCell=gridEl.querySelector(".cell"); if(!firstCell) return;
   const cellW=firstCell.offsetWidth||54, cellH=firstCell.offsetHeight||54;
   const wrap=document.querySelector(".grid-wrapper"); if(!wrap) return;
-  currentSolutionPath.forEach((p,i)=>{
+  const _pts=solutionLimit!==null?currentSolutionPath.slice(0,solutionLimit):currentSolutionPath;
+  _pts.forEach((p,i)=>{
     const dot=document.createElement("div");
     dot.className="solution-path-cell";
     dot.style.width=(cellW*0.45)+"px";
@@ -2396,6 +2430,72 @@ function updateSolutionBtn(){
 }
 
 
+
+/* ============================= AJUDA GRADUAL (erros → mensagem, dica, primeiros passos, solução) =============================
+   Mesma lógica do VB.help dos jogos de blocos:
+   1.º erro → só a mensagem · 2.º → «Uma dica» · 3.º → «primeiros passos» · 5.º → «solução completa».
+   Os erros contam-se por nível e NÃO voltam a zero quando o aluno repõe o nível (só quando muda de nível).
+   Nos modos com sequência/programa conta 1 erro por execução falhada; nos comandos imediatos conta 1 por tentativa falhada. */
+let helpErrors=0, helpKind="fim", helpDone=false, helpInRun=false, helpRunKind=null, helpLastAt=0, quizErrors=0, helpKey="", helpRunId=0;
+function helpClear(){ const e=document.getElementById("vb-ajuda"); if(e) e.remove(); }
+function helpSync(){
+  const k=[currentUniverseId,currentCycleKey,currentThemeKey,currentLevelIndex].join("|");
+  if(k!==helpKey){ helpKey=k; helpErrors=0; quizErrors=0; levelAttempts=0; helpClear(); }
+  helpDone=false; helpInRun=false; helpRunKind=null; helpRunId++;
+}
+function helpTipText(kind){
+  const base=T(kind==="bateu"?"helpTipBateu":kind==="nada"?"helpTipNada":kind==="depositar"?"helpTipDepositar":"helpTipFim");
+  let extra=""; try{ extra=buildProgressiveHint()||""; }catch(e){}
+  return extra?base+" — "+extra:base;
+}
+function helpFail(kind){
+  if(!levelState||helpDone||window._qxDemo||escapeQuizOpen) return;
+  if(helpInRun){ helpRunKind=helpRunKind||kind; return; }          // dentro de uma execução: conta só no fim
+  const now=Date.now(); if(now-helpLastAt<1200) return;             // comandos imediatos: sem contar cliques em rajada
+  helpLastAt=now; helpErrors++; helpKind=kind; levelAttempts=Math.max(levelAttempts,helpErrors); updateSolutionBtn(); helpRender();
+}
+function helpRunEnded(){
+  const kind=helpRunKind||"fim"; helpInRun=false; helpRunKind=null;
+  if(!levelState||helpDone||window._qxDemo||escapeQuizOpen||levelPopupOpen()) return;
+  helpErrors++; helpKind=kind; levelAttempts=Math.max(levelAttempts,helpErrors); updateSolutionBtn(); helpRender();
+}
+function helpRender(){
+  helpClear();
+  if(helpErrors<2||!feedbackEl||!feedbackEl.parentNode) return;
+  const n=helpErrors, w=document.createElement("div");
+  w.id="vb-ajuda"; w.className="vb-ajuda"; w.setAttribute("role","region"); w.setAttribute("aria-label",Q(T("helpTitle")));
+  w.innerHTML='<b>'+T("helpTitle")+'</b> <small>'+T("helpTries",{n})+'</small><div class="vb-ajuda-b">'
+    +'<button type="button" data-a="tip">'+T("helpBtnTip")+'</button>'
+    +(n>=3?'<button type="button" data-a="first">'+T("helpBtnFirst")+'</button>':'')
+    +(n>=5?'<button type="button" data-a="full">'+T("helpBtnFull")+'</button>':'')
+    +'</div><div class="vb-ajuda-o" aria-live="polite"></div>';
+  const out=w.querySelector(".vb-ajuda-o");
+  w.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b||!levelState) return;
+    const a=b.getAttribute("data-a");
+    if(a==="tip"){ out.textContent=Q(helpTipText(helpKind)); return; }
+    const bt=$("solution-banner-text"); if(bt&&!bt.dataset.orig) bt.dataset.orig=bt.textContent;
+    if(a==="first"){
+      const base=levelsFor(currentCycleKey,currentTheme)[currentLevelIndex];
+      const path=currentSolutionPath||(currentSolutionPath=computeSolutionPath(base));
+      if(!path){ out.textContent=Q(T("solutionError")); return; }
+      showSolutionPath(Math.max(2,Math.ceil(path.length/2))); out.textContent=Q(T("helpFirstDone"));
+    } else if(a==="full"){ showSolutionPath(null); out.textContent=Q(T("helpFullDone")); }
+  });
+  feedbackEl.parentNode.insertBefore(w,feedbackEl.nextSibling);
+}
+// ajuda do quiz da porta (Escape): 2.º erro dica do tema, 3.º tira 2 opções erradas, 5.º mostra a certa
+function helpQuizEscalate(inner,fb){
+  quizErrors++; const n=quizErrors; if(!inner) return;
+  const opts=[...inner.querySelectorAll(".quiz-option")], wrong=opts.filter(o=>o.getAttribute("data-correct")!=="true");
+  if(n>=5){ opts.forEach(o=>{ if(o.getAttribute("data-correct")==="true"){ o.style.background="rgba(16,185,129,.15)"; o.style.borderColor="#10b981"; o.style.color="#065f46"; } });
+    if(fb) fb.textContent=T("helpQuizShow"); }
+  else if(n>=3){ if(n===3){ let k=0; wrong.forEach(o=>{ if(k<2&&!o.dataset.gone){ k++; o.dataset.gone="1"; o.disabled=true; o.style.opacity=".35"; o.style.textDecoration="line-through"; } }); }   // só uma vez (3.º erro)
+    if(fb) fb.textContent=T("helpQuizTwoGone"); }
+  else if(n>=2){ let tip=""; try{ tip=getTipForTheme(currentThemeKey||"",currentLevelIndex)||""; }catch(e){}
+    if(fb) fb.textContent=T("helpQuizTip")+(tip||T("helpTipFim")); }
+}
+
 function buildLevelState(base){
   const ie=currentTheme.itemEmojis||[];
   return {
@@ -2417,7 +2517,7 @@ function loadLevel(index){
   escapeAllDeposited=false;escapeQuizOpen=false;
   const popupEscape=$("popup-escape-quiz"); if(popupEscape) popupEscape.classList.remove("visible");
   const popup=$("popup-complete"); if(popup) popup.classList.remove("visible");
-  levelAttempts=0; currentSolutionPath=null; solutionVisible=false;
+  helpSync(); currentSolutionPath=null; solutionVisible=false;
   _clearSolutionOverlay();
   hideSolutionPath();
   shouldDanceOnRender=false; resetStuckTracker();
@@ -3065,11 +3165,12 @@ function openEscapeQuiz(){
         btn.style.background="rgba(239,68,68,.08)";btn.style.borderColor="rgba(239,68,68,.4)";btn.style.color="#991b1b";
         SFX.wrong();
         if(fb){ fb.style.color="#dc2626"; fb.textContent=T('escapeWrong'); }
+        helpQuizEscalate(inner,fb);
         // Reabilitar os outros botões após 1s para nova tentativa
         setTimeout(()=>{
-          inner.querySelectorAll(".quiz-option:not([style*='#065f46']):not([style*='#991b1b'])").forEach(b=>{ b.disabled=false; b.style.cursor='pointer'; });
+          inner.querySelectorAll(".quiz-option:not([style*='#065f46']):not([style*='#991b1b'])").forEach(b=>{ if(b.dataset.gone) return; b.disabled=false; b.style.cursor='pointer'; });
           // Re-enable all except the wrong one clicked
-          inner.querySelectorAll(".quiz-option").forEach(b=>{ if(b!==btn){ b.disabled=false; b.style.cursor='pointer'; } });
+          inner.querySelectorAll(".quiz-option").forEach(b=>{ if(b!==btn&&!b.dataset.gone){ b.disabled=false; b.style.cursor='pointer'; } });
         },800);
       }
     });
@@ -3079,8 +3180,8 @@ function openEscapeQuiz(){
 function moveForward(){
   const size=levelState.size;let[r,c]=levelState.robot,nr=r,nc=c;
   if(dir===0)nr--;else if(dir===1)nc++;else if(dir===2)nr++;else nc--;
-  if(nr<0||nr>=size||nc<0||nc>=size){playSound({id:'soundBump'});shakeRobot();setFeedback(T('fbEdge'),"err");return;}
-  if(levelState.obstacles.some(o=>o[0]===nr&&o[1]===nc)){playSound({id:'soundBump'});shakeRobot();setFeedback(T('fbObstacle'),"warn");return;}
+  if(nr<0||nr>=size||nc<0||nc>=size){playSound({id:'soundBump'});shakeRobot();setFeedback(T('fbEdge'),"err");helpFail("bateu");return;}
+  if(levelState.obstacles.some(o=>o[0]===nr&&o[1]===nc)){playSound({id:'soundBump'});shakeRobot();setFeedback(T('fbObstacle'),"warn");helpFail("bateu");return;}
   levelState.robot=[nr,nc];playSound({id:'soundMove'});setFeedback(T('fbMoveOk'),"info");
   // escape door check
   if(isEscapeMode()&&levelState.door&&escapeAllDeposited&&!escapeQuizOpen&&nr===levelState.door[0]&&nc===levelState.door[1]){
@@ -3092,8 +3193,8 @@ function moveForward(){
 function moveBackward(){
   const size=levelState.size;let[r,c]=levelState.robot,nr=r,nc=c;
   if(dir===0)nr++;else if(dir===1)nc--;else if(dir===2)nr--;else nc++;
-  if(nr<0||nr>=size||nc<0||nc>=size){playSound({id:'soundBump'});shakeRobot();setFeedback(T('fbEdge'),"err");return;}
-  if(levelState.obstacles.some(o=>o[0]===nr&&o[1]===nc)){playSound({id:'soundBump'});shakeRobot();setFeedback(T('fbObstacle'),"warn");return;}
+  if(nr<0||nr>=size||nc<0||nc>=size){playSound({id:'soundBump'});shakeRobot();setFeedback(T('fbEdge'),"err");helpFail("bateu");return;}
+  if(levelState.obstacles.some(o=>o[0]===nr&&o[1]===nc)){playSound({id:'soundBump'});shakeRobot();setFeedback(T('fbObstacle'),"warn");helpFail("bateu");return;}
   levelState.robot=[nr,nc];playSound({id:'soundMove'});setFeedback(T('fbBackOk'),"info");
   if(isEscapeMode()&&levelState.door&&escapeAllDeposited&&!escapeQuizOpen&&nr===levelState.door[0]&&nc===levelState.door[1]){
     renderGrid();
@@ -3165,7 +3266,7 @@ function grabItem(){
   const[r,c]=levelState.robot;
   if(carriedItem){playSound({id:'soundError'});shakeRobot();setFeedback(T('fbAlreadyCarrying'),"warn");return;}
   const idx=levelState.items.findIndex(it=>it.row===r&&it.col===c);
-  if(idx===-1){playSound({id:'soundError'});shakeRobot();setFeedback(T('fbNothingHere'),"err");return;}
+  if(idx===-1){playSound({id:'soundError'});shakeRobot();setFeedback(T('fbNothingHere'),"err");helpFail("nada");return;}
   const _it=levelState.items[idx], _l=currentTheme.itemEmojis||[];
   carriedEmoji=_l.length?_l[_it.emojiIndex%_l.length]:"📦";
   carriedItem=true;carryJustPicked=true;levelState.items.splice(idx,1);playSound({id:'soundSuccess'});clearHintBubble();setFeedback(T('fbCollected'),"ok");fxBurst(["✨","⭐","💫"]);vbCelebrate(T('fxGood'),T('fxCollected'));
@@ -3173,9 +3274,9 @@ function grabItem(){
 }
 function dropItem(){
   const[r,c]=levelState.robot;
-  if(!carriedItem){playSound({id:'soundError'});shakeRobot();setFeedback(T('fbNothingToDeposit'),"err");return;}
+  if(!carriedItem){playSound({id:'soundError'});shakeRobot();setFeedback(T('fbNothingToDeposit'),"err");helpFail("depositar");return;}
   const onDep=levelState.deposit.some(d=>d[0]===r&&d[1]===c);
-  if(!onDep){playSound({id:'soundError'});shakeRobot();setFeedback(T('fbNotOnDeposit'),"warn");return;}
+  if(!onDep){playSound({id:'soundError'});shakeRobot();setFeedback(T('fbNotOnDeposit'),"warn");helpFail("depositar");return;}
   fxDepositFly(carriedEmoji);
   carriedItem=false;carryJustPicked=false;playSound({id:'soundSuccess'});clearHintBubble();setFeedback(T('fbDeposited'),"ok");fxBurst(["🎉","⭐","✨"]);vbCelebrate(T('fxDelivered'),T('fxWell'));
   if(levelState.items.length===0){
@@ -3228,7 +3329,7 @@ function spawnConfetti(){
   }
 }
 function handleLevelComplete(){
-  runningQueue=false;clearHintBubble();
+  runningQueue=false;clearHintBubble();helpDone=true;helpClear();
   if(window._qxDemo){ shouldDanceOnRender=true; renderGrid(); return; }   // 🎬 demonstração: sem pop-up nem progresso
   // deixa o robô fazer a pirueta da vitória no tabuleiro antes de aparecer o pop-up
   const _g=$("grid");
@@ -3733,7 +3834,7 @@ async function runQueueEntry(entry,delay){
 }
 async function executeQueueTree(){
   if(runningQueue||!queuedCommands.length||!levelState) return;
-  runningQueue=true; const entries=[...queuedCommands]; pseudoLastRun=entries; const delay=qxDelay();
+  runningQueue=true; helpInRun=!window._qxDemo; helpRunKind=null; const _rid=++helpRunId; const entries=[...queuedCommands]; pseudoLastRun=entries; const delay=qxDelay();
   document.querySelectorAll("#queue-commands .queue-chip").forEach(c=>c.classList.remove("done","queue-chip-active"));
   try{
     for(let i=0;i<entries.length;i++){
@@ -3743,7 +3844,8 @@ async function executeQueueTree(){
       await runQueueEntry(entries[i],delay);
     }
   } catch(e){ console.error("Erro ao executar sequência:",e); }
-  finally{ runningQueue=false; document.querySelectorAll("#queue-commands .queue-chip").forEach(c=>c.classList.remove("queue-chip-active")); }
+  finally{ const _stopped=!runningQueue; runningQueue=false; document.querySelectorAll("#queue-commands .queue-chip").forEach(c=>c.classList.remove("queue-chip-active"));
+    if(helpInRun){ if(_stopped){ helpInRun=false; helpRunKind=null; } else setTimeout(()=>{ if(_rid===helpRunId) helpRunEnded(); },300); } }   // só conta se o programa correu até ao fim
 }
 function levelPopupOpen(){ const p=$("popup-complete"); return !!(p&&p.classList.contains("visible")); }
 async function runWrittenProgram(){
@@ -5039,7 +5141,16 @@ function er_updateKPIs(){
   if(pf){ const pct=(erState.completed.filter(Boolean).length/erCurrentRoom.doors.length)*100; pf.style.width=pct+"%"; }
   er_updateTimerUI();
 }
-function erAddTry(idx){ erState.triesTotal++; erState.triesPerDoor[idx]++; er_updateKPIs(); }
+function erAddTry(idx){ erState.triesTotal++; erState.triesPerDoor[idx]++; er_updateKPIs(); erHelpNudge(idx); }
+// Ajuda gradual (igual aos outros jogos): 2.º erro pista geral · 3.º pista específica · 5.º a resposta
+function erHelpNudge(idx){
+  const t=erState.triesPerDoor[idx]||0, hb=document.getElementById("er-btn-hint"), ha=document.getElementById("er-hint-area");
+  if(!hb||!ha||t<2) return;
+  hb.classList.add("er-pulse");
+  const msg=t>=5?"👀 Já tentaste "+t+" vezes. Carrega em «💡 Pista»: já podes ver a resposta.":t>=3?"🔍 Já tentaste "+t+" vezes. Carrega em «💡 Pista» para uma pista mais específica.":"🆘 Já tentaste 2 vezes. Carrega em «💡 Pista» para uma pista geral — errar faz parte de aprender!";
+  ha.querySelectorAll(".er-help-nudge").forEach(e=>e.remove());   // acrescenta por cima: não apaga o botão «Ver pista» do puzzle
+  ha.insertAdjacentHTML("afterbegin",'<div class="er-hint-panel er-help-nudge" role="status">'+msg+'</div>');
+}
 function erSetFeedback(kind,text){
   const el=document.getElementById("er-feedback"); if(!el) return;
   el.className="feedback-strip "+(kind||"info");
@@ -5093,8 +5204,8 @@ function er_renderHintBtn(doorIdx,asEl){
   box.className="er-hint-box";
   btn.onclick=function(){
     const tries=erState&&erState.triesPerDoor?erState.triesPerDoor[doorIdx]||0:0;
-    // Progressive: level 1 always, level 2 after 1 try, level 3 after 3 tries
-    const maxLevel=tries>=3?2:tries>=1?1:0;
+    // Progressivo: nível 1 sempre, nível 2 a partir do 3.º erro, nível 3 (resposta) a partir do 5.º
+    const maxLevel=tries>=5?2:tries>=3?1:0;
     if(!box.classList.contains("visible")){
       // Show current level
       box.textContent=levels[Math.min(shownLevel,maxLevel)];
@@ -5333,8 +5444,9 @@ document.getElementById("er-btn-hint").addEventListener("click",()=>{
   const hintsArr=erCurrentRoom.hints[idx];
   const levels=Array.isArray(hintsArr)?hintsArr:[hintsArr];
   const tries=erState.triesPerDoor[idx]||0;
-  const maxLevel=tries>=3?2:tries>=1?1:0;
+  const maxLevel=tries>=5?2:tries>=3?1:0;
   erState.hintsUsed++;
+  document.getElementById("er-btn-hint").classList.remove("er-pulse");
   erState.hintsPerDoor=erState.hintsPerDoor||{};
   const _u=erState.hintsPerDoor[idx]||0; erState.hintsPerDoor[idx]=_u+1;
   const levelIdx=Math.min(_u,maxLevel,levels.length-1);

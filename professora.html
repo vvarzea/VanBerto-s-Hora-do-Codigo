@@ -1106,4 +1106,5 @@ $("csv").onclick=()=>{
   students.forEach(st=>L.push([st.name,...ids.flatMap(i=>{const r=st.rooms[i];return r?[r.score+"/"+r.max,(r.tries||[]).reduce((a,b)=>a+(b||0),0),r.finished?"sim":"não"]:["","",""];})].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+L.join("\n")],{type:"text/csv;charset=utf-8"}));a.download="turma-escape-rooms.csv";a.click();
 };
+
 </script></body></html>

@@ -263,3 +263,5 @@
     new MutationObserver(function(){if(ms.classList.contains('active'))render();}).observe(ms,{attributes:true,attributeFilter:['class']});
   });
 })();
+/* Progresso guardado no equipamento: pede ao navegador que não o apague quando faltar espaço */
+try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(function(){}); }catch(e){}

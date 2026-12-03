@@ -2121,3 +2121,18 @@ html.vb-big-text .u-desc,html.vb-big-text .muted{font-size:1.05em}
 .vb-a11y-btn[aria-pressed="true"],#btn-big-text[aria-pressed="true"]{background:#2563eb!important;color:#fff!important}
 @media (prefers-contrast:more){.vb-a11y-btn{border-width:3px}:where(.tag,.u-desc){color:#000!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ── Ajuda gradual (erros → dica → primeiros passos → solução) ── */
+.vb-ajuda{margin:6px 0;padding:10px 12px;border-radius:12px;background:#ecfdf5;border:2px solid #34d399;color:#064e3b;font-size:.84rem;font-weight:600;text-align:left;animation:fadeIn .3s ease}
+.vb-ajuda small{color:#047857;font-weight:700}
+.vb-ajuda-b{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.vb-ajuda-b button{background:#059669;color:#fff;border:0;border-radius:10px;padding:7px 12px;font-weight:800;font-size:.8rem;cursor:pointer;min-height:36px}
+.vb-ajuda-b button:focus-visible{outline:3px solid #064e3b;outline-offset:2px}
+.vb-ajuda-o{margin-top:6px;line-height:1.45}
+.vb-ajuda-o:empty{display:none}
+body.dark .vb-ajuda{background:#052e22;border-color:#10b981;color:#d1fae5}
+body.dark .vb-ajuda small{color:#6ee7b7}
+body.dark .vb-ajuda-b button{background:#10b981;color:#022c22}
+#er-btn-hint.er-pulse{animation:erPulse 1.4s ease-in-out infinite;box-shadow:0 0 0 3px rgba(52,211,153,.55)}
+@keyframes erPulse{50%{box-shadow:0 0 0 7px rgba(52,211,153,.15)}}
+@media (prefers-reduced-motion:reduce){#er-btn-hint.er-pulse{animation:none}}

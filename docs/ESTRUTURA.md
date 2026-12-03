@@ -17,6 +17,7 @@
 | `blocos/vb-atmos.js` | Atmosfera 3D partilhada: feixes de luz, raios de sol, halos nas luzes, poeira no ar e sombras junto às paredes (desligam-se no «Modo leve») |
 | `blocos/vb-extras.js` | Modo teclado, anúncios para leitores de ecrã e ligação do cartão de conceito |
 | `tests/` | Testes automáticos (ver abaixo) |
+| `tools/atualizar-versoes.js` | Atualiza sozinho o `?v=` do `index.html` e a versão da cache em `sw.js` (corre-o antes de publicar) |
 
 ## Regra das estrelas (igual em todo o lado)
 
@@ -39,6 +40,7 @@
 node tests/run-tests.js          # rápido, só precisa de Node
 python3 tests/verify-missoes.py  # corre a solução de cada missão no motor real (precisa de Playwright)
 python3 tests/e2e-jogos.py       # cartões de conceito e jogar só com o teclado
+python3 tests/e2e-ajuda.py       # ajuda gradual dos universos e das Escape Rooms
 ```
 
 `pip install playwright && playwright install chromium` para os dois últimos.
@@ -48,7 +50,11 @@ python3 tests/e2e-jogos.py       # cartões de conceito e jogar só com o teclad
 O ficheiro inteiro está dentro de uma única função (`document.addEventListener("DOMContentLoaded", () => { ... })`) e as suas secções partilham centenas de variáveis locais. Cortá-lo em vários ficheiros faria cada pedaço deixar de ver as variáveis dos outros. A divisão a sério exige converter para módulos ES (`import`/`export`) e testar universo a universo; deve ser feita como um trabalho à parte, nunca por corte automático.
 Para te orientares, as secções estão assinaladas com cabeçalhos `/* ===== NOME ===== */`: pesquisa por exemplo `BFS SOLVER`, `LEVEL COMPLETE`, `CERTIFICADO` ou `ESCAPE ROOMS MODULE`.
 
-## Ajuda quando o aluno erra várias vezes
+## Ajuda gradual nos universos do app.js
+
+Mesma escada dos jogos de blocos: 1.º erro só a mensagem · 2.º «💡 Uma dica» · 3.º «🔍 Primeiros passos» (metade do caminho no tabuleiro) · 5.º «👀 Solução completa». Código em `app.js`, secção «AJUDA GRADUAL» (`helpFail`, `helpRunEnded`, `helpRender`). Os erros contam-se **por nível** e só voltam a zero quando se muda de nível. O quiz da porta (`helpQuizEscalate`) dá a dica do tema ao 2.º erro, tira 2 opções ao 3.º e mostra a certa ao 5.º. Nas Escape Rooms (`erHelpNudge`) o botão «Pista» pulsa ao 2.º erro; pista específica a partir do 3.º e resposta a partir do 5.º.
+
+## Ajuda quando o aluno erra várias vezes (jogos de blocos)
 
 `VB.help` (em `blocos/vb-solucoes.js`) é chamada pelos três jogos sempre que uma execução falha. Conta os erros por missão e vai oferecendo mais ajuda: 1.º erro só a mensagem; 2.º erro botão «💡 Uma ajuda» (dica adaptada ao tipo de erro: `seq`, `blocos`, `todos` ou `obstaculo`); 3.º erro «🔍 Ver os primeiros passos»; 5.º erro «👀 Ver a solução completa». O contador volta a zero quando a missão é cumprida. Ver a ajuda **não** tira estrelas.
 
