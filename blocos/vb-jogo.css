@@ -127,3 +127,40 @@ header.vb-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  #cys,#lvs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}#cys>*,#lvs>*{flex:0 0 auto}
  #fixed-robot-wrap{display:none}
 }
+
+/* ── v34: estética — cor por jogo, cena maior e integrada, cartão da missão ── */
+body.vb-g-fabrica{--ac:#f97316;--ac2:#ffe9d2;--dot:rgba(249,115,22,.28)}
+body.vb-g-natal{--ac:#dc2626;--ac2:#ffe1e1;--dot:rgba(22,163,74,.26)}
+body.vb-g-casa-cao{--ac:#2563eb;--ac2:#dfeaff;--dot:rgba(37,99,235,.24)}
+body[class*=vb-g-]{background-image:radial-gradient(var(--dot) 1.4px,transparent 1.6px)}
+body[class*=vb-g-] header{background:linear-gradient(100deg,var(--ac2),#fff 55%);border-top:9px solid var(--ac)}
+body[class*=vb-g-] .lvb.on{background:var(--ac);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+body[class*=vb-g-] .card.ed{background:linear-gradient(var(--ac2),#fff 110px)}
+body[class*=vb-g-] #vb-set-btn[aria-expanded=true]{background:var(--ac2)}
+html body .w{max-width:1420px}
+@media(min-width:1000px){body[class*=vb-g-] .game{grid-template-columns:minmax(400px,.78fr) 1.22fr}}
+/* cartão da cena: escuro, para fazer corpo com a imagem 3D */
+body[class*=vb-g-] .stg{background:#171a2e;padding:7px;border-color:var(--ink)}
+body[class*=vb-g-] .stg canvas#cv{border-color:var(--ac);border-width:3px}
+body[class*=vb-g-] .stage::after{box-shadow:inset 0 0 70px rgba(0,0,0,.14);border-radius:14px}
+body[class*=vb-g-] .stg>.row{padding:2px 4px}
+body[class*=vb-g-] .stg>.row label{color:#e8ecff}
+#vb-set{background:#fffdf5}
+#vb-card{margin-top:8px;border-radius:14px;padding:12px 14px;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.22)}
+#vb-card .k{display:flex;justify-content:space-between;align-items:center;gap:8px;font:800 .78rem 'Nunito',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ac2)}
+#vb-card .s{font-size:1.15rem;letter-spacing:2px}
+#vb-card .t{font:700 1.35rem/1.3 'Fredoka','Nunito',sans-serif;margin:4px 0 6px;color:#fff}
+#vb-card .g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800}
+#vb-card .g span{background:rgba(255,255,255,.14);border-radius:10px;padding:3px 9px;font-size:1.05rem;animation:vbIn .35s both}
+#vb-card .g i{opacity:.55;font-style:normal}
+body[class*=vb-g-] #mis{font-size:1.02rem}
+@media(min-width:601px){#vb-card ~ *{}body.vb-card-on #mis{display:none}}
+@media(max-width:600px){#vb-card{display:none}}
+button{transition:transform .08s,box-shadow .08s,background-color .18s}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 0 var(--ink)}
+button:active{transform:translateY(3px)!important;box-shadow:0 0 0 var(--ink)!important}
+.lvb{transition:transform .12s,background-color .18s}
+.chip{animation:vbIn .25s both}
+@media(prefers-reduced-motion:reduce){button,.lvb,.chip,#vb-card .g span{transition:none;animation:none}}
+#vb-card .k{justify-content:flex-start;gap:14px}
+@media(min-width:1000px){#vb-card{padding-right:140px;min-height:92px}}

@@ -40,6 +40,27 @@
   var h=document.querySelector('.w>header');if(!h||$('#vb-menu'))return;h.classList.add('vb-hd');
   var a=document.createElement('a');a.id='vb-menu';a.href='../index.html';a.textContent='← Menu';h.appendChild(a);
  }
+
+ /* ----- cartão da missão (por baixo da cena) ----- */
+ function emo(k){try{var n=NAME[k];if(!n)return k==='P'?'🎨?':null;var m=n.match(/^\S+/u);return m?m[0]:null}catch(e){return null}}
+ function stars(){try{var P=JSON.parse(localStorage.getItem(KEY));var n=P&&P.d&&P.d[cy+'-'+lv]||0;return '⭐'.repeat(n)+'☆'.repeat(Math.max(0,3-n))}catch(e){return '☆☆☆'}}
+ function renderCard(){
+  var c=$('#vb-card'),mis=$('#mis');if(!c||!mis)return;
+  var g=null;try{g=CY[cy].lv[lv].g}catch(e){}
+  var chain=[];if(g&&g.length){var prev=null,n=0;g.concat([null]).forEach(function(k){if(k===prev){n++;return}if(prev!==null){var e=emo(prev);if(e)chain.push(e+(n>1?'×'+n:''))}prev=k;n=1})}
+  c.querySelector('.t').textContent=(mis.textContent||'').trim();
+  c.querySelector('.s').textContent=stars();
+  c.querySelector('.k b').textContent='Missão '+(lv+1);
+  var gl=c.querySelector('.g');gl.innerHTML=chain.map(function(x,i){return (i?'<i>→</i>':'')+'<span style="animation-delay:'+(i*.05)+'s">'+x+'</span>'}).join('');
+  gl.style.display=chain.length?'flex':'none';
+ }
+ function missionCard(){
+  var stg=$('.stg'),mis=$('#mis');if(!stg||!mis||$('#vb-card'))return;
+  var c=document.createElement('div');c.id='vb-card';c.innerHTML='<div class="k"><b></b><span class="s"></span></div><div class="t"></div><div class="g"></div>';
+  stg.appendChild(c);document.body.classList.add('vb-card-on');
+  var ob=new MutationObserver(function(){renderCard()});ob.observe(mis,{childList:true,characterData:true,subtree:true});
+  var lvs=$('#lvs');if(lvs)ob.observe(lvs,{childList:true,subtree:true});renderCard();
+ }
  /* ----- celebração ao cumprir a missão ----- */
  var MED=[{id:'first',n:1,e:'🥇',t:'Primeira missão cumprida!'},{id:'m5',n:5,e:'🏅',t:'5 missões cumpridas!'},{id:'m10',n:10,e:'🏆',t:'10 missões cumpridas!'},{id:'m20',n:20,e:'🚀',t:'20 missões! És um craque!'}];
  var KEY={fabrica:'vbf',natal:'vbn','casa-cao':'vbc'}[game];
@@ -105,9 +126,9 @@
  function splash(){var l=$('#vb-load');if(!l)return;
   function off(){setTimeout(function(){l.classList.add('off');setTimeout(function(){l.remove()},600)},350)}
   if(document.readyState==='complete')off();else window.addEventListener('load',off);
-  setTimeout(off,6000)}
+  setTimeout(off,3500)}
 
- function init(){try{header();bar();settings();shortLabels();watch()}catch(e){console.error(e)}
+ function init(){try{document.body.classList.add('vb-g-'+game);header();missionCard();bar();settings();shortLabels();watch()}catch(e){console.error(e)}
   setTimeout(function(){try{coach()}catch(e){}},1200);splash()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

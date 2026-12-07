@@ -88,3 +88,8 @@ Mesma escada dos jogos de blocos: 1.º erro só a mensagem · 2.º «💡 Uma di
 - Em ecrãs ≤ 600 px: cena fixa no topo, definições na roda ⚙️, missões em linha deslizante, botões só com ícone, robô escondido.
 - Dentro do menu (iframe) o cabeçalho do jogo esconde-se (`body.vb-embedded`); fora dele aparece «← Menu».
 - Ao aparecer «Missão cumprida» em `#msg`: confetes, estrelas, mensagem do VanBerto e medalhas (chave `vb-medals`: 1.ª, 5, 10 e 20 missões).
+
+## v34: estética
+- Cada jogo tem a sua cor (`body.vb-g-<jogo>` com `--ac`, `--ac2`, `--dot` em `vb-jogo.css`).
+- Cena maior (coluna 1.22fr), cartão escuro à volta e cartão da missão (`#vb-card`, em `vb-ux.js`): texto grande, estrelas ganhas e cadeia de emojis do objetivo a partir de `CY[...].lv[...].g` e `NAME`.
+- Blocos: texto 14 px (já usavam o renderizador Zelos, arredondado, com cores por ação).

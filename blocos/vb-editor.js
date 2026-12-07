@@ -30,7 +30,7 @@ window.VBEditor=(function(){
    this.appendStatementInput('DO');this.setPreviousStatement(true,null);this.setNextStatement(true,null);this.setColour(cfg.whileColor||'#c2410c');this.setTooltip('Repete enquanto a condição for verdadeira.')}};
   /* ---- tema e área de trabalho ---- */
   const theme=B.Theme.defineTheme('vberto',{name:'vberto',base:B.Themes.Zelos,startHats:true,
-   fontStyle:{family:"Nunito,'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",weight:'800',size:12},
+   fontStyle:{family:"Nunito,'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",weight:'800',size:14},
    componentStyles:{workspaceBackgroundColour:'#fffdf5',toolboxBackgroundColour:'#f6efd9',flyoutBackgroundColour:'#f6efd9',flyoutOpacity:1,scrollbarColour:'#c9bd97',insertionMarkerColour:'#1e1b4b',insertionMarkerOpacity:.25}});
   function toolboxDef(){
    const c=[];let ifDone=false,whDone=false;
