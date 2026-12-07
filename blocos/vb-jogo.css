@@ -58,3 +58,28 @@ footer{text-align:center;font-size:.85rem;font-weight:800;opacity:.75;margin-top
 .kw{color:#ff9ac1}.st{color:#a5e075}.fn{color:#7cc4ff}.nu{color:#ffcf6b}
 #py{display:none;width:100%;margin-top:8px;padding:10px;border-radius:12px;background:#0f1424;color:#9be28f;font-family:ui-monospace,Consolas,monospace;border:2.5px solid var(--ink);resize:vertical}
 .pynote{display:block;margin-top:6px;opacity:.7;font-weight:700}
+
+/* ── v32: barra de ação sempre visível, definições recolhidas, primeira missão guiada, ecrã «a preparar» ── */
+.vb-bar{position:sticky;bottom:0;z-index:40;background:#fff;margin:8px -12px -12px;padding:8px 12px 12px;border-top:3px solid var(--ink);border-radius:0 0 17px 17px;box-shadow:0 -8px 14px rgba(255,255,255,.9)}
+.vb-bar #msg{margin:0 0 6px;min-height:0}
+.vb-bar #msg:empty{display:none}
+.vb-bar .row{margin-top:0}
+#go{font-size:1.05rem;padding:9px 18px}
+#bw{height:clamp(300px,calc(100vh - 380px),440px)}
+.vb-set-wrap{position:relative}
+#vb-set{display:none;margin-top:8px;padding:10px 12px;border:2.5px solid var(--ink);border-radius:14px;background:#fffdf5;gap:10px 16px;flex-wrap:wrap;align-items:center}
+#vb-set.on{display:flex}
+#vb-set-btn[aria-expanded=true]{background:var(--sun)}
+.vb-coach{position:fixed;z-index:60;max-width:230px;background:#fff;border:3px solid #4f46e5;border-radius:14px;padding:9px 12px;font-weight:800;font-size:.92rem;line-height:1.3;color:var(--ink);box-shadow:0 6px 0 rgba(79,70,229,.35);pointer-events:auto;animation:vbCoachIn .35s ease}
+.vb-coach button{margin-top:6px;font-size:.78rem;padding:3px 9px;box-shadow:0 2px 0 var(--ink)}
+.vb-coach::before{content:"";position:absolute;left:-14px;top:14px;border:8px solid transparent;border-right:9px solid #4f46e5}
+.vb-coach.up::before{left:24px;top:auto;bottom:-17px;border-right-color:transparent;border-top:9px solid #4f46e5}
+.vb-ring{position:fixed;z-index:59;border:4px solid #f59e0b;border-radius:14px;pointer-events:none;animation:vbRing 1.1s ease-in-out infinite}
+@keyframes vbRing{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.7);transform:scale(1)}50%{box-shadow:0 0 0 10px rgba(245,158,11,0);transform:scale(1.04)}}
+@keyframes vbCoachIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#vb-load{position:fixed;inset:0;z-index:9999;background:var(--cream,#fff8e7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:800 1.1rem 'Nunito',system-ui,sans-serif;color:#1e1b4b;transition:opacity .45s}
+#vb-load.off{opacity:0;pointer-events:none}
+#vb-load .sp{width:54px;height:54px;border:6px solid #ffd23f;border-top-color:#1e1b4b;border-radius:50%;animation:vbSpin .9s linear infinite}
+#vb-load b{font:700 1.6rem 'Fredoka','Nunito',sans-serif}
+@keyframes vbSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.vb-ring,.vb-coach,#vb-load .sp{animation:none}}

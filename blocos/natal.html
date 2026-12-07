@@ -17,6 +17,7 @@
 </style>
 </head>
 <body>
+<div id="vb-load" role="status" aria-live="polite"><div style="font-size:3rem">🎅</div><b>Hora do Código</b><div class="sp" aria-hidden="true"></div><div>A preparar a fábrica do Pai Natal…</div></div>
 <div class="w">
 <header><h1>🎅 Hora do Código · Fábrica do Pai Natal</h1><div class="sub">VanBerto’s · Programa com blocos e Python</div></header>
 <div class="game">
@@ -123,7 +124,7 @@ S.add(new THREE.HemisphereLight(0xcfdcff,0x4a3a3a,.4));
 const dl=new THREE.DirectionalLight(0xdfe8ff,.95);const rim=new THREE.DirectionalLight(0x7aa2ff,.55);rim.position.set(-7,6,-9);S.add(rim);dl.position.set(4,12,7);dl.castShadow=true;dl.shadow.mapSize.set(2048,1024);dl.shadow.normalBias=.03;
 Object.assign(dl.shadow.camera,{left:-16,right:16,top:8,bottom:-8,near:1,far:34});dl.shadow.camera.updateProjectionMatrix();S.add(dl);
 const M=(c,r,m,e)=>new THREE.MeshStandardMaterial({color:c,roughness:r==null?.6:r,metalness:m==null?.1:m,emissive:e||0,envMapIntensity:.9});
-function box(w,h,d,mat,x,y,z,p){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(p||S).add(m);return m}
+function box(w,h,d,mat,x,y,z,p){const m=new THREE.Mesh(VBG.rbox(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(p||S).add(m);return m}
 function cyl(r1,r2,h,mat,p){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),mat);m.castShadow=true;(p||S).add(m);return m}
 function ball(r,mat,p){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),mat);m.castShadow=true;p.add(m);return m}
 const steel=M(0x30343f,.45,.7),red=M(0xd62828,.35,.5),dark=M(0x15171d,.6,.4),yel=M(0xf5c518,.5,.1);
@@ -700,5 +701,6 @@ $('#go').onclick=async()=>{
 levels();render();
 </script>
 <script src="vb-extras.js"></script>
+<script src="vb-ux.js"></script>
 </body>
 </html>

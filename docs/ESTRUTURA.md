@@ -16,6 +16,9 @@
 | `blocos/vb-solucoes.js` | Soluções de referência (`VB_SOL`), comparação no fim da missão (`VB.compare`) e cartão «Novo conceito» (`VB.intro`) |
 | `blocos/vb-atmos.js` | Atmosfera 3D partilhada: feixes de luz, raios de sol, halos nas luzes, poeira no ar e sombras junto às paredes (desligam-se no «Modo leve») |
 | `blocos/vb-extras.js` | Modo teclado, anúncios para leitores de ecrã e ligação do cartão de conceito |
+| `blocos/vb-ux.js` | Experiência do aluno: barra de ação fixa (mensagem + ▶ Executar), «⚙️ Definições» recolhidas, primeira missão guiada (só 1.ª vez, chave `vb-coach-<jogo>`) e ecrã «A preparar…» (`#vb-load`) |
+| `creditos.js` | Painel «ℹ️ Créditos» do menu principal |
+| `sounds/` | Efeitos sonoros locais (`.wav`), gerados por código |
 | `tests/` | Testes automáticos (ver abaixo) |
 | `tools/atualizar-versoes.js` | Atualiza sozinho o `?v=` do `index.html` e a versão da cache em `sw.js` (corre-o antes de publicar) |
 
@@ -76,3 +79,7 @@ Mesma escada dos jogos de blocos: 1.º erro só a mensagem · 2.º «💡 Uma di
 - `node tests/verificar-missoes.js` verifica (sem navegador) que a solução de cada missão a resolve, cumpre o limite e bate certo com o `OPT`. Já corre dentro de `node tests/run-tests.js`.
 - «🗑 Apagar missões feitas» apaga as estrelas (`P.d`, `P.l`) e o certificado (`P.c`) **do ciclo aberto**, depois de confirmar. A evolução (`P.h`) mantém-se, para o aluno continuar a ver se melhora quando repete o ciclo.
 - «↩ Repor cena» / «⏹ Parar» repõem a cena sem apagar blocos e interrompem um programa a correr (`stopReq`).
+
+
+## Caixas arredondadas
+`VBG.rbox(w,h,d)` (em `vb-gfx.js`) devolve uma caixa com arestas arredondadas; o auxiliar `box()` dos três jogos usa-a. Não arredonda superfícies grandes (> 12) nem peças finas (< 0.05).

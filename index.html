@@ -10,6 +10,17 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="description" content="Aprende pensamento computacional, programação e segurança na Internet com o robô VanBerto. Jogos 3D com blocos e Python, do 1.º Ciclo ao Secundário." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hora do Código · VanBerto's" />
+  <meta property="og:title" content="Hora do Código · VanBerto's" />
+  <meta property="og:description" content="Programa robôs, fábricas e aventuras 3D com blocos e Python. Pensamento computacional e segurança na Internet, do 1.º Ciclo ao Secundário." />
+  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:image" content="og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hora do Código · VanBerto's" />
+  <meta name="twitter:description" content="Programa robôs, fábricas e aventuras 3D com blocos e Python." />
+  <meta name="twitter:image" content="og-image.png" />
   <title>Hora do Código · VanBerto's</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +55,7 @@
             <button class="btn secondary small" id="btn-mute">🔊 Som</button>
             <button class="btn secondary small" id="btn-dark-mode">🌙 Modo escuro</button>
             <button class="btn secondary small" id="btn-lang">🇬🇧 English</button>
+            <button class="btn secondary small" id="btn-credits">ℹ️ Créditos</button>
             <button class="btn secondary small" id="btn-fullscreen" title="Ecrã inteiro">⛶ Ecrã</button>
           </div>
         </div>
@@ -527,11 +539,11 @@
     </div>
   </div>
 
-  <audio id="soundMove"    src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"></audio>
-  <audio id="soundSuccess" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
-  <audio id="soundError"   src="https://actions.google.com/sounds/v1/cartoon/boing.ogg"></audio>
-  <audio id="soundBump"    src="https://actions.google.com/sounds/v1/cartoon/boing.ogg"></audio>
-  <audio id="soundVictory" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"></audio>
+  <audio id="soundMove"    src="sounds/move.wav"></audio>
+  <audio id="soundSuccess" src="sounds/success.wav"></audio>
+  <audio id="soundError"   src="sounds/error.wav"></audio>
+  <audio id="soundBump"    src="sounds/error.wav"></audio>
+  <audio id="soundVictory" src="sounds/victory.wav"></audio>
 
 <!-- ── MASCOTE ÚNICA: robô flutuante no canto inferior direito (escondida no ecrã de jogo) ── -->
 <div id="fixed-robot-wrap">
@@ -541,6 +553,7 @@
 </div>
 
 <script src="app.js?v=ea302b29"></script>
+<script src="creditos.js"></script>
 <script src="vb-blocos.js?v=31290778"></script>
 
   <!-- ===== ESCAPE ROOMS OVERLAY ===== -->
@@ -640,10 +653,10 @@
     </div>
   </div>
 
-  <audio id="er-sndCorrect" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
-  <audio id="er-sndWrong"   src="https://actions.google.com/sounds/v1/cartoon/boing.ogg"></audio>
-  <audio id="er-sndDoor"    src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"></audio>
-  <audio id="er-sndVictory" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+  <audio id="er-sndCorrect" src="sounds/success.wav"></audio>
+  <audio id="er-sndWrong"   src="sounds/error.wav"></audio>
+  <audio id="er-sndDoor"    src="sounds/move.wav"></audio>
+  <audio id="er-sndVictory" src="sounds/victory.wav"></audio>
 
 </body>
 </html>

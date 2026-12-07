@@ -61,5 +61,13 @@ window.VBG=(function(){
   g.fillStyle='rgba(0,0,0,.85)';g.fillRect(61,0,6,96);g.fillRect(0,45,128,6);
   g.globalCompositeOperation='destination-in';const m=g.createRadialGradient(64,48,10,64,48,64);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=m;g.fillRect(0,0,128,96);
   return new t.CanvasTexture(c)};
+ /* caixa com arestas arredondadas: dá um aspeto de brinquedo, mais simpático, e apanha melhor a luz nos cantos */
+ api.rbox=function(w,h,d,r){const t=T();const m=Math.min(w,h,d);
+  if(!t||m<.05||Math.max(w,h,d)>12)return new t.BoxGeometry(w,h,d);
+  r=Math.min(r==null?m*.16:r,m*.3,.09);const k=api._rb=api._rb||{};const key=[w,h,d,r].join('|');if(k[key])return k[key];
+  const g=new t.BoxGeometry(w,h,d,3,3,3),p=g.attributes.position,n=g.attributes.normal,v=new t.Vector3(),c=new t.Vector3(),hx=w/2-r,hy=h/2-r,hz=d/2-r;
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);c.set(Math.max(-hx,Math.min(hx,v.x)),Math.max(-hy,Math.min(hy,v.y)),Math.max(-hz,Math.min(hz,v.z)));
+   v.sub(c);if(v.lengthSq()>1e-12){v.normalize();n.setXYZ(i,v.x,v.y,v.z);p.setXYZ(i,c.x+v.x*r,c.y+v.y*r,c.z+v.z*r)}}
+  p.needsUpdate=n.needsUpdate=true;return k[key]=g};
  return api;
 })();

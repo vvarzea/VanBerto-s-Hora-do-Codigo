@@ -17,6 +17,7 @@
 </style>
 </head>
 <body>
+<div id="vb-load" role="status" aria-live="polite"><div style="font-size:3rem">🐶</div><b>Hora do Código</b><div class="sp" aria-hidden="true"></div><div>A preparar a casa…</div></div>
 <div class="w">
 <header><h1>🐕 Hora do Código · Cão Robô</h1><div class="sub">VanBerto’s · Programa com blocos e Python</div></header>
 <div class="game">
@@ -144,7 +145,7 @@ VBG.env(R,S,{top:'#bfe0ff',mid:'#fff3dc',bottom:'#c9a678',panelI:3});
 const dl=new THREE.DirectionalLight(0xffe6bf,1.55);const fill=new THREE.DirectionalLight(0xbcd4ff,.28);fill.position.set(7,6,-4);S.add(fill);dl.position.set(-4,11,6);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);dl.shadow.bias=-.0004;dl.shadow.normalBias=.025;
 Object.assign(dl.shadow.camera,{left:-9,right:9,top:7,bottom:-7,near:1,far:30});dl.shadow.camera.updateProjectionMatrix();S.add(dl);
 const M=(c,r,m,e)=>new THREE.MeshStandardMaterial({color:c,roughness:r==null?.7:r,metalness:m==null?.05:m,emissive:e||0,envMapIntensity:.8});
-function box(w,h,d,mat,x,y,z,p){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(p||S).add(m);return m}
+function box(w,h,d,mat,x,y,z,p){const m=new THREE.Mesh(VBG.rbox(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(p||S).add(m);return m}
 function cyl(r1,r2,h,mat,p){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),mat);m.castShadow=true;(p||S).add(m);return m}
 const px=x=>(x-(W-1)/2)*TS,pz=y=>(y-(H-1)/2)*TS;
 /* casa em corte */
@@ -723,5 +724,6 @@ levels();render();preview();
 
 </script>
 <script src="vb-extras.js"></script>
+<script src="vb-ux.js"></script>
 </body>
 </html>
