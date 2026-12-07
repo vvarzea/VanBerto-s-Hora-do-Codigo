@@ -25,7 +25,53 @@
   btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','vb-set');
   btn.onclick=function(){var on=panel.classList.toggle('on');btn.setAttribute('aria-expanded',on)};
   srow.appendChild(btn);srow.insertAdjacentElement('afterend',panel);
+  var keepL=keep.map(function(id){var e=document.getElementById(id);return e&&e.closest('label')}).filter(Boolean);
+  var mq=window.matchMedia('(max-width:600px)');
+  function lay(){keepL.forEach(function(l){if(mq.matches)panel.insertBefore(l,panel.firstChild);else srow.insertBefore(l,btn)})}
+  lay();(mq.addEventListener?mq.addEventListener('change',lay):mq.addListener(lay));
  }
+ /* botões secundários: guardar só o ícone em ecrãs estreitos */
+ function shortLabels(){['clr','rst'].forEach(function(id){var b=document.getElementById(id);if(!b)return;
+  var m=b.textContent.match(/^(\S+)\s+(.+)$/);if(m){b.setAttribute('aria-label',m[2]);b.innerHTML=m[1]+'<span class="t"> '+m[2]+'</span>'}})}
+ /* cabeçalho: dentro do menu fica escondido (o menu já tem o título); sozinho ganha «← Menu» */
+ function header(){
+  var embedded=false;try{embedded=window.self!==window.top}catch(e){embedded=true}
+  if(embedded){document.body.classList.add('vb-embedded');return}
+  var h=document.querySelector('.w>header');if(!h||$('#vb-menu'))return;h.classList.add('vb-hd');
+  var a=document.createElement('a');a.id='vb-menu';a.href='../index.html';a.textContent='← Menu';h.appendChild(a);
+ }
+ /* ----- celebração ao cumprir a missão ----- */
+ var MED=[{id:'first',n:1,e:'🥇',t:'Primeira missão cumprida!'},{id:'m5',n:5,e:'🏅',t:'5 missões cumpridas!'},{id:'m10',n:10,e:'🏆',t:'10 missões cumpridas!'},{id:'m20',n:20,e:'🚀',t:'20 missões! És um craque!'}];
+ var KEY={fabrica:'vbf',natal:'vbn','casa-cao':'vbc'}[game];
+ function done(){try{var P=JSON.parse(localStorage.getItem(KEY));return P&&P.d?Object.keys(P.d).length:0}catch(e){return 0}}
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function confetti(r){
+  if(reduce)return;var c=document.createElement('canvas');c.id='vb-fx';c.width=r.width;c.height=r.height;c.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
+  document.body.appendChild(c);var g=c.getContext('2d'),cols=['#ffd23f','#ff6b6b','#2ee6a6','#4cc9f0','#7c3aed','#fff'],P=[];
+  for(var i=0;i<70;i++)P.push({x:Math.random()*c.width,y:-10-Math.random()*c.height*.5,vx:(Math.random()-.5)*2.4,vy:2+Math.random()*3,s:5+Math.random()*6,a:Math.random()*6,va:(Math.random()-.5)*.4,c:cols[i%cols.length]});
+  var t0=performance.now();(function f(t){var k=t-t0;g.clearRect(0,0,c.width,c.height);
+   P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);g.restore()});
+   if(k<2600)requestAnimationFrame(f);else c.remove()})(t0)}
+ function robot(txt){var b=$('#fixedRobotBubble'),r=$('#fixed-robot-cv');
+  if(r){r.classList.remove('bounce');void r.offsetWidth;r.classList.add('bounce')}
+  if(b){b.textContent=txt;b.classList.add('show');setTimeout(function(){b.classList.remove('show')},4200)}}
+ function medal(){var n=done(),seen={};try{seen=JSON.parse(localStorage.getItem('vb-medals')||'{}')}catch(e){}
+  var m=MED.filter(function(x){return n>=x.n&&!seen[x.id]})[0];if(!m)return;seen[m.id]=1;store('vb-medals',JSON.stringify(seen));
+  setTimeout(function(){var d=document.createElement('div');d.id='vb-medal';d.setAttribute('role','status');d.innerHTML='<span class="m">'+m.e+'</span><span>'+m.t+'</span>';document.body.appendChild(d);setTimeout(function(){d.remove()},4200)},2600)}
+ function celebrate(stars){
+  var st=$('.stage'),r=st?st.getBoundingClientRect():{left:0,top:0,width:innerWidth,height:300};
+  confetti(r);
+  var w=document.createElement('div');w.id='vb-win';w.setAttribute('aria-hidden','true');w.style.top=(r.top+r.height/2-50)+'px';w.style.left=r.left+'px';w.style.right='auto';w.style.width=r.width+'px';
+  var s='';for(var i=0;i<3;i++)s+='<i class="'+(i<stars?'':'dim')+'" style="animation-delay:'+(i*.25)+'s">⭐</i>';
+  var tx=stars>=3?'Perfeito!':stars===2?'Muito bem!':'Conseguiste!';
+  w.innerHTML='<div class="st">'+s+'</div><div class="tx">'+tx+'</div>';document.body.appendChild(w);
+  setTimeout(function(){w.remove()},2800);
+  robot(stars>=3?'Uau! Três estrelas! 🌟':stars===2?'Muito bem! Consegues com menos blocos? 🤔':'Missão cumprida! 🎉');
+  medal();
+ }
+ function watch(){var m=$('#msg');if(!m)return;var was=false;
+  new MutationObserver(function(){var t=m.textContent||'',now=/Missão cumprida/.test(t);
+   if(now&&!was){celebrate((t.match(/⭐/g)||[]).length)}was=now}).observe(m,{childList:true,characterData:true,subtree:true})}
 
  /* ----- primeira missão guiada ----- */
  var step=0,ring,tip,timer;
@@ -61,7 +107,7 @@
   if(document.readyState==='complete')off();else window.addEventListener('load',off);
   setTimeout(off,6000)}
 
- function init(){try{bar();settings()}catch(e){console.error(e)}
+ function init(){try{header();bar();settings();shortLabels();watch()}catch(e){console.error(e)}
   setTimeout(function(){try{coach()}catch(e){}},1200);splash()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

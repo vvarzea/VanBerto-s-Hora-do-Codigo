@@ -83,3 +83,8 @@ Mesma escada dos jogos de blocos: 1.º erro só a mensagem · 2.º «💡 Uma di
 
 ## Caixas arredondadas
 `VBG.rbox(w,h,d)` (em `vb-gfx.js`) devolve uma caixa com arestas arredondadas; o auxiliar `box()` dos três jogos usa-a. Não arredonda superfícies grandes (> 12) nem peças finas (< 0.05).
+
+## v33: telemóvel, menu e celebração (`vb-ux.js` + `vb-jogo.css`)
+- Em ecrãs ≤ 600 px: cena fixa no topo, definições na roda ⚙️, missões em linha deslizante, botões só com ícone, robô escondido.
+- Dentro do menu (iframe) o cabeçalho do jogo esconde-se (`body.vb-embedded`); fora dele aparece «← Menu».
+- Ao aparecer «Missão cumprida» em `#msg`: confetes, estrelas, mensagem do VanBerto e medalhas (chave `vb-medals`: 1.ª, 5, 10 e 20 missões).

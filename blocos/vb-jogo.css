@@ -83,3 +83,47 @@ footer{text-align:center;font-size:.85rem;font-weight:800;opacity:.75;margin-top
 #vb-load b{font:700 1.6rem 'Fredoka','Nunito',sans-serif}
 @keyframes vbSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.vb-ring,.vb-coach,#vb-load .sp{animation:none}}
+
+/* ── v33: telemóvel/tablet, jogo dentro do menu, celebração ── */
+@media (pointer:coarse){button,select,.lvb{min-height:44px}input[type=checkbox]{width:22px;height:22px}}
+body.vb-embedded .w>header{display:none}
+body.vb-embedded .w{padding-top:2px}
+#vb-menu{margin-left:auto;text-decoration:none;font:800 .9rem 'Nunito',system-ui,sans-serif;color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;padding:6px 12px;box-shadow:0 3px 0 var(--ink);background:#fff}
+header.vb-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){
+ body{padding:6px!important}
+ header{padding:6px 12px;margin-bottom:8px;border-radius:16px}h1{font-size:1.1rem}.sub{display:none}
+ .card{padding:8px;margin-bottom:10px;border-radius:16px}
+ .game{gap:8px}
+ .game>.stg{position:sticky;top:0;z-index:35;padding:6px;margin-bottom:0}
+ .game>.stg .row{margin-top:6px;justify-content:space-between}
+ canvas#cv{border-radius:10px}
+ #hud{transform:scale(.8);transform-origin:top left}
+ .lvb,.lv button{padding:5px 10px;font-size:.85rem;min-height:40px}
+ .vb-bar{margin:6px -8px -8px;padding:6px 8px 8px}
+ .vb-bar .row{gap:6px;flex-wrap:nowrap}.vb-bar .row button{padding:8px 10px}
+ .vb-bar .t{display:none}
+ #go{padding:9px 14px}
+ #bw{height:clamp(300px,calc(100vh - 340px),460px)}
+ #fixed-robot-wrap{bottom:84px}#fixed-robot-wrap .fixed-bubble{display:none}
+ #fixed-robot-wrap .fixed-robot{width:52px;height:52px;opacity:.9}
+ #vb-set label{min-height:36px;display:inline-flex;align-items:center;gap:6px}
+ .vb-coach{max-width:200px;font-size:.85rem}
+}
+#vb-fx{position:fixed;pointer-events:none;z-index:70}
+#vb-win{position:fixed;z-index:71;pointer-events:none;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+#vb-win .st{font-size:3.4rem;line-height:1;letter-spacing:6px;filter:drop-shadow(0 4px 0 rgba(30,27,75,.35))}
+#vb-win .st i{display:inline-block;font-style:normal;transform:scale(0) rotate(-40deg);animation:vbPop .55s cubic-bezier(.2,1.6,.4,1) forwards}
+#vb-win .st i.dim{filter:grayscale(1) opacity(.35)}
+#vb-win .tx{font:700 1.5rem 'Fredoka','Nunito',sans-serif;color:#fff;background:var(--grape,#7c3aed);border:3px solid var(--ink);border-radius:14px;padding:4px 16px;box-shadow:0 4px 0 var(--ink);animation:vbIn .4s .5s both}
+#vb-medal{position:fixed;z-index:72;left:50%;top:14px;transform:translateX(-50%);background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);padding:8px 16px;font-weight:800;display:flex;gap:10px;align-items:center;animation:vbDrop .5s cubic-bezier(.2,1.4,.4,1)}
+#vb-medal .m{font-size:2rem}
+@keyframes vbPop{to{transform:scale(1) rotate(0)}}
+@keyframes vbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vbDrop{from{opacity:0;transform:translate(-50%,-30px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){#vb-win .st i,#vb-win .tx,#vb-medal{animation:none;transform:none;opacity:1}#vb-win .st i{transform:none}#vb-medal{transform:translateX(-50%)}}
+@media(max-width:600px){
+ header.vb-hd{flex-wrap:nowrap}header.vb-hd h1{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#vb-menu{padding:4px 10px;white-space:nowrap}
+ #cys,#lvs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}#cys>*,#lvs>*{flex:0 0 auto}
+ #fixed-robot-wrap{display:none}
+}
